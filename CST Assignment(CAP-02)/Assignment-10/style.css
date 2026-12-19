@@ -1,0 +1,132 @@
+body {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  color: #222222;
+  background-color: #f4f6f9;
+  margin: 0;
+  padding: 20px;
+}
+
+#dashboard-title {
+  text-align: center;
+  color: #1a3c6e;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+form {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 25px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+.form-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.section {
+  flex: 1;
+  min-width: 300px;
+  padding: 15px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  background-color: #fafafa;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1a3c6e;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+select:hover {
+  border-color: #1a3c6e;
+  background-color: #f0f5ff;
+}
+
+.inline-group label {
+  display: inline-block;
+  font-weight: normal;
+  margin-right: 15px;
+}
+
+.options-list {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 5px 0 10px 0;
+}
+
+.options-list li {
+  margin-bottom: 5px;
+}
+
+.options-list label {
+  display: inline;
+  font-weight: normal;
+}
+
+.button-group {
+  text-align: center;
+  margin-top: 20px;
+}
+
+button {
+  width: 220px;
+  height: 42px;
+  background-color: #1a3c6e;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #122a4d;
+}
+
+#result {
+  max-width: 900px;
+  margin: 20px auto 0 auto;
+  padding: 20px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background-color: #ffffff;
+  display: none;
+}
+
+.error {
+  color: #c62828;
+  font-weight: bold;
+}

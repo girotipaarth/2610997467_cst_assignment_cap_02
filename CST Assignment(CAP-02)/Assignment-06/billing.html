@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Store Billing System</title>
+</head>
+<body>
+  <h1>Shopping Store Billing System</h1>
+  <p>Click the button to enter the customer's details and calculate the bill.</p>
+
+  <button id="start-billing">Start Billing</button>
+
+  <script>
+    document
+      .getElementById("start-billing")
+      .addEventListener("click", function () {
+        let customerName = prompt("Enter the customer's name:");
+
+        if (customerName === null || customerName.trim() === "") {
+          alert("Billing cancelled: a customer name is required.");
+          return;
+        }
+
+        customerName = customerName.trim();
+
+        const amountInput = prompt("Enter the purchase amount in rupees:");
+        const purchaseAmount = Number(amountInput);
+
+        if (
+          amountInput === null ||
+          amountInput.trim() === "" ||
+          !Number.isFinite(purchaseAmount) ||
+          purchaseAmount < 0
+        ) {
+          alert("Billing cancelled: enter a valid purchase amount.");
+          return;
+        }
+
+        const isPremiumMember = confirm(
+          "Is the customer a premium member?"
+        );
+
+        // Examples of JavaScript data types
+        const customer = {
+          name: customerName,
+          isPremiumMember: isPremiumMember
+        };
+        const purchasedItems = ["Shopping items"];
+        const couponCode = null;
+        let optionalNote;
+
+        // Comparison and logical operators
+        const qualifiesForDiscount = purchaseAmount >= 2000;
+        const receivesPremiumDiscount =
+          isPremiumMember && qualifiesForDiscount;
+
+        // Premium: 20%; regular: 10%; below ₹2000: no discount
+        const discountRate = qualifiesForDiscount
+          ? (isPremiumMember ? 0.20 : 0.10)
+          : 0;
+
+        // Arithmetic and assignment operators
+        const discountAmount = purchaseAmount * discountRate;
+        let finalPayableAmount = purchaseAmount;
+        finalPayableAmount -= discountAmount;
+
+        const membershipStatus = isPremiumMember
+          ? "Premium member"
+          : "Regular member";
+
+        alert(
+          "Billing Summary\n\n" +
+          "Customer: " + customer.name + "\n" +
+          "Purchase amount: ₹" + purchaseAmount.toFixed(2) + "\n" +
+          "Membership: " + membershipStatus + "\n" +
+          "Qualifies for discount: " + qualifiesForDiscount + "\n" +
+          "Premium discount condition: " + receivesPremiumDiscount + "\n" +
+          "Discount received: ₹" + discountAmount.toFixed(2) + "\n" +
+          "Final payable amount: ₹" + finalPayableAmount.toFixed(2)
+        );
+
+        // View data type examples in the browser console.
+        console.log("String:", customer.name);
+        console.log("Number:", purchaseAmount);
+        console.log("Boolean:", isPremiumMember);
+        console.log("Null:", couponCode);
+        console.log("Undefined:", optionalNote);
+        console.log("Object:", customer);
+        console.log("Array:", purchasedItems);
+      });
+  </script>
+</body>
+</html>

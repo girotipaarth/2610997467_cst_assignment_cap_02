@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Academic Performance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 id="dashboard-title">Student Academic Performance Dashboard</h1>
+
+  <form id="studentForm" novalidate>
+    <div class="form-container">
+      <div class="section">
+        <h2>Student Details</h2>
+
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter student name" required>
+
+        <label for="studentId">Student ID</label>
+        <input type="number" id="studentId" placeholder="Enter student ID" min="1" required>
+
+        <label for="course">Course</label>
+        <select id="course" required>
+          <option value="BCA">BCA</option>
+          <option value="B.Tech">B.Tech</option>
+          <option value="B.Sc">B.Sc</option>
+        </select>
+
+        <label>Gender</label>
+        <div class="inline-group">
+          <label><input type="radio" name="gender" value="Male" checked> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+
+        <label>Subjects</label>
+        <ul class="options-list">
+          <li><label><input type="checkbox" name="subject" value="Mathematics" checked> Mathematics</label></li>
+          <li><label><input type="checkbox" name="subject" value="Programming" checked> Programming</label></li>
+          <li><label><input type="checkbox" name="subject" value="Database Systems" checked> Database Systems</label></li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>Subject Marks</h2>
+
+        <label for="marks1">Subject 1 Marks (0-100)</label>
+        <input type="number" id="marks1" placeholder="Enter marks for Subject 1" min="0" max="100" required>
+
+        <label for="marks2">Subject 2 Marks (0-100)</label>
+        <input type="number" id="marks2" placeholder="Enter marks for Subject 2" min="0" max="100" required>
+
+        <label for="marks3">Subject 3 Marks (0-100)</label>
+        <input type="number" id="marks3" placeholder="Enter marks for Subject 3" min="0" max="100" required>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button type="submit">Calculate Performance</button>
+    </div>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    alert("Welcome to the Student Academic Performance Dashboard!");
+    let wantsToCalculate = confirm("Do you want to calculate your academic performance?");
+    let promptedName = "";
+
+    if (wantsToCalculate) {
+      promptedName = prompt("Enter the student's name:");
+      if (promptedName) {
+        document.getElementById("studentName").value = promptedName;
+      }
+    }
+
+    document.getElementById("studentForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      let studentName = document.getElementById("studentName").value.trim() || promptedName;
+      let studentId = document.getElementById("studentId").value;
+      let course = document.getElementById("course").value;
+      let genderElement = document.querySelector('input[name="gender"]:checked');
+      let gender = genderElement ? genderElement.value : "";
+
+      let subjectNodes = document.querySelectorAll('input[name="subject"]:checked');
+      let selectedSubjects = [];
+      subjectNodes.forEach(function (node) {
+        selectedSubjects.push(node.value);
+      });
+
+      let m1Input = document.getElementById("marks1").value;
+      let m2Input = document.getElementById("marks2").value;
+      let m3Input = document.getElementById("marks3").value;
+
+      let marks1 = Number(m1Input);
+      let marks2 = Number(m2Input);
+      let marks3 = Number(m3Input);
+
+      let resultDiv = document.getElementById("result");
+      resultDiv.style.display = "block";
+
+      if (
+        m1Input === "" || m2Input === "" || m3Input === "" ||
+        isNaN(marks1) || isNaN(marks2) || isNaN(marks3) ||
+        marks1 < 0 || marks1 > 100 ||
+        marks2 < 0 || marks2 > 100 ||
+        marks3 < 0 || marks3 > 100
+      ) {
+        resultDiv.innerHTML = '<p class="error">Error: Please enter valid marks between 0 and 100 for all three subjects.</p>';
+        return;
+      }
+
+      let totalMarks = marks1 + marks2 + marks3;
+      let averageMarks = totalMarks / 3;
+      let passedAllSubjects = marks1 >= 40 && marks2 >= 40 && marks3 >= 40;
+
+      let grade;
+      if (averageMarks >= 90) {
+        grade = "A+";
+      } else if (averageMarks >= 80) {
+        grade = "A";
+      } else if (averageMarks >= 70) {
+        grade = "B";
+      } else if (averageMarks >= 60) {
+        grade = "C";
+      } else if (averageMarks >= 40) {
+        grade = "D";
+      } else {
+        grade = "Fail";
+      }
+
+      let eligibility = passedAllSubjects
+        ? "Eligible for Next Semester"
+        : "Not Eligible for Next Semester";
+
+      let resultStatus = passedAllSubjects ? "Pass" : "Fail";
+
+      resultDiv.innerHTML =
+        "<h2>Performance Summary</h2>" +
+        "<p><strong>Student Name:</strong> " + studentName + "</p>" +
+        "<p><strong>Student ID:</strong> " + studentId + "</p>" +
+        "<p><strong>Course:</strong> " + course + "</p>" +
+        "<p><strong>Gender:</strong> " + gender + "</p>" +
+        "<p><strong>Subjects:</strong> " + selectedSubjects.join(", ") + "</p>" +
+        "<p><strong>Total Marks:</strong> " + totalMarks + " / 300</p>" +
+        "<p><strong>Average Marks:</strong> " + averageMarks.toFixed(2) + "</p>" +
+        "<p><strong>Grade:</strong> " + grade + "</p>" +
+        "<p><strong>Result:</strong> " + resultStatus + "</p>" +
+        "<p><strong>Eligibility:</strong> " + eligibility + "</p>";
+    });
+  </script>
+</body>
+</html>
